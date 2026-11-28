@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Home Guides — Kulwinder Singh</title>
+<meta name="description" content="Free Buyer's Guide and Renter's Guide from Kulwinder Singh, Sales Representative, Royal LePage Signature Realty — Brampton & GTA real estate.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#FBF8F3; font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#414141; min-height:100vh; padding:20px 16px 40px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .banner { width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 6px 20px rgba(65,65,65,.15); }
+  header { text-align:center; margin-top:18px; }
+  header h1 { font-size:24px; font-weight:700; }
+  header p { font-size:13.5px; color:#6b6b6b; margin-top:5px; line-height:1.5; }
+  header p a { color:#385860; text-decoration:none; font-weight:600; }
+  .intro { text-align:center; font-size:15px; color:#555; margin:16px auto 4px; max-width:520px; line-height:1.55; }
+  .cards { display:flex; gap:14px; margin-top:20px; flex-wrap:wrap; }
+  .card { flex:1 1 260px; background:#fff; border:1px solid #e6e0d4; border-radius:14px; padding:20px 18px; box-shadow:0 4px 14px rgba(65,65,65,.06); display:flex; flex-direction:column; }
+  .card h2 { font-size:18px; font-weight:700; color:#385860; }
+  .card .pages { font-size:12.5px; color:#8a8a8a; margin-top:3px; font-weight:600; letter-spacing:.02em; }
+  .card p.desc { font-size:14px; color:#555; line-height:1.55; margin-top:9px; flex:1; }
+  .dl { margin-top:16px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 16px; border-radius:999px; font-size:15px; font-weight:600; text-decoration:none; border:1.5px solid #385860; transition:background .15s, color .15s, opacity .15s; }
+  .dl.unlocked { background:#385860; color:#FBF8F3; }
+  .dl.locked { background:#fff; color:#9a9a9a; border-color:#cfc9bb; cursor:not-allowed; opacity:.75; }
+  .dl svg { width:16px; height:16px; flex:none; }
+  .lock-note { font-size:12.5px; color:#8a8a8a; margin-top:8px; text-align:center; }
+  form { background:#fff; border:1px solid #e6e0d4; border-radius:14px; padding:22px 20px; margin-top:22px; box-shadow:0 4px 14px rgba(65,65,65,.06); }
+  form h2 { font-size:17px; font-weight:700; color:#385860; }
+  form .sub { font-size:13.5px; color:#6b6b6b; margin-top:4px; line-height:1.5; }
+  label.field { display:block; margin-top:15px; font-size:13.5px; font-weight:600; }
+  label.field .req { color:#b3261e; }
+  label.field .opt { color:#8a8a8a; font-weight:400; }
+  input[type="text"], input[type="email"], input[type="tel"] { width:100%; margin-top:6px; padding:11px 12px; border:1.5px solid #cfc9bb; border-radius:9px; font-size:15px; font-family:inherit; color:#414141; background:#FBF8F3; }
+  input:focus { outline:none; border-color:#385860; }
+  input.invalid { border-color:#b3261e; }
+  .err { display:none; font-size:12.5px; color:#b3261e; margin-top:5px; font-weight:400; }
+  .err.show { display:block; }
+  fieldset { border:none; margin-top:17px; }
+  legend { font-size:13.5px; font-weight:600; margin-bottom:8px; }
+  .picker { display:flex; gap:8px; flex-wrap:wrap; }
+  .picker label { flex:1 1 100px; text-align:center; padding:11px 8px; border:1.5px solid #cfc9bb; border-radius:999px; font-size:14.5px; font-weight:600; cursor:pointer; background:#FBF8F3; }
+  .picker input { position:absolute; opacity:0; pointer-events:none; }
+  .picker label:has(input:checked) { background:#385860; color:#FBF8F3; border-color:#385860; }
+  .consent { display:flex; gap:10px; margin-top:18px; font-size:13.5px; line-height:1.5; font-weight:400; cursor:pointer; }
+  .consent input { width:18px; height:18px; margin-top:1px; flex:none; accent-color:#385860; }
+  .submit { width:100%; margin-top:20px; padding:13px 16px; border:none; border-radius:999px; background:#385860; color:#FBF8F3; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .submit:active { transform:scale(.98); }
+  .privacy { font-size:12.5px; color:#8a8a8a; margin-top:12px; text-align:center; line-height:1.5; }
+  #thanks { display:none; margin-top:18px; background:#eef4f2; border:1px solid #385860; color:#385860; border-radius:11px; padding:14px 16px; font-size:14.5px; line-height:1.55; text-align:center; font-weight:600; }
+  #fallback { display:none; margin-top:14px; text-align:center; }
+  #fallback p { font-size:13px; color:#6b6b6b; line-height:1.55; }
+  #fallback p a { color:#385860; font-weight:600; }
+  #copyBtn { margin-top:10px; padding:11px 20px; border-radius:999px; border:1.5px solid #385860; background:#fff; color:#385860; font-size:14.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+  #copyMsg { display:none; font-size:13px; color:#385860; font-weight:600; margin-top:8px; }
+  footer { text-align:center; font-size:12.5px; color:#8a8a8a; margin-top:26px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="banner" src="banner.jpg" alt="Kulwinder Singh — Royal LePage Signature Realty">
+  <header>
+    <h1>Free Home Guides</h1>
+    <p>Kulwinder Singh · Sales Representative · Royal LePage Signature Realty · <a href="tel:+16477199984">647-719-9984</a></p>
+  </header>
+
+  <p class="intro">Two plain-language guides, free to download. Fill in the short form below and your guide unlocks right away.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h2>Buyer's Guide</h2>
+      <div class="pages">12 PAGES · PDF</div>
+      <p class="desc">Buying a home in the GTA, step by step — getting pre-approved, making an offer, closing costs, and what happens on closing day.</p>
+      <a class="dl locked" id="dlBuyer" href="buyer-guide.pdf" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.6l3.6-3.6L17 11.4l-5 5-5-5 1.4-1.4L11 13.6V3h1zM5 19h14v2H5z" transform="rotate(180 12 12)"/></svg>
+        <span>Download the Buyer's Guide</span>
+      </a>
+      <div class="lock-note" id="noteBuyer">Unlocks after the form below</div>
+    </div>
+    <div class="card">
+      <h2>Renter's Guide</h2>
+      <div class="pages">13 PAGES · PDF</div>
+      <p class="desc">Renting in Ontario, explained clearly — your rights as a tenant, deposits and what landlords can ask for, and how rental applications work.</p>
+      <a class="dl locked" id="dlRenter" href="renter-guide.pdf" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.6l3.6-3.6L17 11.4l-5 5-5-5 1.4-1.4L11 13.6V3h1zM5 19h14v2H5z" transform="rotate(180 12 12)"/></svg>
+        <span>Download the Renter's Guide</span>
+      </a>
+      <div class="lock-note" id="noteRenter">Unlocks after the form below</div>
+    </div>
+  </div>
+
+  <form id="leadForm" novalidate>
+    <h2>Get your free guide</h2>
+    <p class="sub">Tell me where to note your request, and the download unlocks on this page.</p>
+
+    <label class="field" for="fName">Full name <span class="req">*</span>
+      <input type="text" id="fName" autocomplete="name" placeholder="Your full name">
+      <span class="err" id="errName">Please enter your full name.</span>
+    </label>
+
+    <label class="field" for="fEmail">Email <span class="req">*</span>
+      <input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com">
+      <span class="err" id="errEmail">Please enter a valid email address.</span>
+    </label>
+
+    <label class="field" for="fPhone">Phone <span class="opt">(optional)</span>
+      <input type="tel" id="fPhone" autocomplete="tel" placeholder="Optional">
+    </label>
+
+    <fieldset>
+      <legend>Which guide would you like?</legend>
+      <div class="picker" id="picker">
+        <label><input type="radio" name="guide" value="buyer"> Buyer's Guide</label>
+        <label><input type="radio" name="guide" value="renter"> Renter's Guide</label>
+        <label><input type="radio" name="guide" value="both" checked> Both</label>
+      </div>
+    </fieldset>
+
+    <label class="consent" for="fConsent">
+      <input type="checkbox" id="fConsent">
+      <span>I agree to receive the guide and occasional real estate updates from Kulwinder Singh. <span class="req" style="color:#b3261e;">*</span></span>
+    </label>
+    <span class="err" id="errConsent">Please tick the consent box to continue.</span>
+
+    <button type="submit" class="submit">Unlock my guide</button>
+    <p class="privacy">Your details go to Kulwinder Singh, Royal LePage Signature Realty. No spam, and you can opt out any time.</p>
+
+    <div id="thanks">Thank you — your guide is unlocked above. Tap the download button to save it.</div>
+    <div id="fallback">
+      <p>If your email app didn't open, copy your details and paste them into an email to <a href="mailto:kulwinder_singh@royallepage.ca">kulwinder_singh@royallepage.ca</a> so I know who downloaded the guide.</p>
+      <button type="button" id="copyBtn">Copy my details</button>
+      <div id="copyMsg">Copied — paste it into your email.</div>
+    </div>
+  </form>
+
+  <footer>Questions? Call or WhatsApp <a href="tel:+16477199984" style="color:#385860; font-weight:600; text-decoration:none;">647-719-9984</a></footer>
+</div>
+
+<script>
+  var form = document.getElementById('leadForm');
+  var lastDetails = '';
+
+  // Preselect the guide picker from the URL: ?guide=buyer or ?guide=renter
+  (function preselect() {
+    var g = new URLSearchParams(window.location.search).get('guide');
+    if (g === 'buyer' || g === 'renter' || g === 'both') {
+      var radio = document.querySelector('input[name="guide"][value="' + g + '"]');
+      if (radio) radio.checked = true;
+    }
+  })();
+
+  // Keep locked download buttons from doing anything until unlocked
+  ['dlBuyer', 'dlRenter'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      if (this.classList.contains('locked')) {
+        e.preventDefault();
+        document.getElementById('leadForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
+  function unlock(which) {
+    var map = { buyer: ['dlBuyer', 'noteBuyer'], renter: ['dlRenter', 'noteRenter'] };
+    Object.keys(map).forEach(function (key) {
+      if (which === 'both' || which === key) {
+        var btn = document.getElementById(map[key][0]);
+        btn.classList.remove('locked');
+        btn.classList.add('unlocked');
+        btn.removeAttribute('aria-disabled');
+        document.getElementById(map[key][1]).textContent = 'Ready — tap to download';
+      }
+    });
+  }
+
+  function setErr(inputId, errId, bad) {
+    var input = document.getElementById(inputId);
+    var err = document.getElementById(errId);
+    if (input) input.classList.toggle('invalid', bad);
+    if (err) err.classList.toggle('show', bad);
+    return !bad;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var consent = document.getElementById('fConsent').checked;
+    var guide = document.querySelector('input[name="guide"]:checked').value;
+
+    var ok = true;
+    ok = setErr('fName', 'errName', name.length < 2) && ok;
+    ok = setErr('fEmail', 'errEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    ok = setErr(null, 'errConsent', !consent) && ok;
+    if (!ok) return;
+
+    var guideLabel = guide === 'buyer' ? "Buyer's Guide" : guide === 'renter' ? "Renter's Guide" : "Both guides (Buyer's + Renter's)";
+    var lines = [
+      'Guide Download Request',
+      '',
+      'Name: ' + name,
+      'Email: ' + email,
+      'Phone: ' + (phone || 'Not provided'),
+      'Guide(s) chosen: ' + guideLabel,
+      'Consent to receive the guide and occasional real estate updates: Yes'
+    ];
+    lastDetails = lines.join('\n');
+
+    // 1) Unlock the chosen guide(s) on this page
+    unlock(guide);
+    // 2) Show the thank-you and the copy fallback
+    document.getElementById('thanks').style.display = 'block';
+    document.getElementById('fallback').style.display = 'block';
+    // 3) Open the visitor's email app with the lead details
+    var mailto = 'mailto:museme@muse.ai'
+      + '?subject=' + encodeURIComponent('Guide Download — ' + name)
+      + '&body=' + encodeURIComponent(lastDetails);
+    window.location.href = mailto;
+    // 4) Bring the unlocked download into view
+    document.querySelector('.cards').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    function done() { document.getElementById('copyMsg').style.display = 'block'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastDetails).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = lastDetails;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+</script>
+</body>
+</html>
