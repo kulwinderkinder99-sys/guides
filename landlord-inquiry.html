@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landlord Inquiry — Kulwinder Singh</title>
+<meta name="description" content="Book a complimentary rental consultation with Kulwinder Singh, Sales Representative, Royal LePage Signature Realty — residential leasing in Brampton, Mississauga and the GTA.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#FBF8F3; font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#414141; min-height:100vh; padding:20px 16px 40px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .banner { width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 6px 20px rgba(65,65,65,.15); }
+  header { text-align:center; margin-top:18px; }
+  header h1 { font-size:24px; font-weight:700; }
+  header p { font-size:13.5px; color:#6b6b6b; margin-top:5px; line-height:1.5; }
+  header p a { color:#385860; text-decoration:none; font-weight:600; }
+  .intro { text-align:center; font-size:15px; color:#555; margin:16px auto 4px; max-width:520px; line-height:1.55; }
+  form { background:#fff; border:1px solid #e6e0d4; border-radius:14px; padding:22px 20px; margin-top:22px; box-shadow:0 4px 14px rgba(65,65,65,.06); }
+  form h2 { font-size:17px; font-weight:700; color:#385860; }
+  form .sub { font-size:13.5px; color:#6b6b6b; margin-top:4px; line-height:1.5; }
+  label.field { display:block; margin-top:15px; font-size:13.5px; font-weight:600; }
+  label.field .req { color:#b3261e; }
+  label.field .opt { color:#8a8a8a; font-weight:400; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea { width:100%; margin-top:6px; padding:11px 12px; border:1.5px solid #cfc9bb; border-radius:9px; font-size:15px; font-family:inherit; color:#414141; background:#FBF8F3; }
+  textarea { min-height:96px; resize:vertical; line-height:1.5; }
+  input:focus, textarea:focus { outline:none; border-color:#385860; }
+  input.invalid, textarea.invalid { border-color:#b3261e; }
+  .err { display:none; font-size:12.5px; color:#b3261e; margin-top:5px; font-weight:400; }
+  .err.show { display:block; }
+  fieldset { border:none; margin-top:17px; }
+  legend { font-size:13.5px; font-weight:600; margin-bottom:8px; }
+  legend .opt { color:#8a8a8a; font-weight:400; }
+  .picker { display:flex; gap:8px; flex-wrap:wrap; }
+  .picker label { flex:1 1 100px; text-align:center; padding:11px 8px; border:1.5px solid #cfc9bb; border-radius:999px; font-size:14.5px; font-weight:600; cursor:pointer; background:#FBF8F3; }
+  .picker input { position:absolute; opacity:0; pointer-events:none; }
+  .picker label:has(input:checked) { background:#385860; color:#FBF8F3; border-color:#385860; }
+  .consent { display:flex; gap:10px; margin-top:18px; font-size:13.5px; line-height:1.5; font-weight:400; cursor:pointer; }
+  .consent input { width:18px; height:18px; margin-top:1px; flex:none; accent-color:#385860; }
+  .submit { width:100%; margin-top:20px; padding:13px 16px; border:none; border-radius:999px; background:#385860; color:#FBF8F3; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .submit:active { transform:scale(.98); }
+  .privacy { font-size:12.5px; color:#8a8a8a; margin-top:12px; text-align:center; line-height:1.5; }
+  #thanks { display:none; margin-top:18px; background:#eef4f2; border:1px solid #385860; color:#385860; border-radius:11px; padding:14px 16px; font-size:14.5px; line-height:1.55; text-align:center; font-weight:600; }
+  #fallback { display:none; margin-top:14px; text-align:center; }
+  #fallback p { font-size:13px; color:#6b6b6b; line-height:1.55; }
+  #fallback p a { color:#385860; font-weight:600; }
+  #copyBtn { margin-top:10px; padding:11px 20px; border-radius:999px; border:1.5px solid #385860; background:#fff; color:#385860; font-size:14.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+  #copyMsg { display:none; font-size:13px; color:#385860; font-weight:600; margin-top:8px; }
+  footer { text-align:center; font-size:12.5px; color:#8a8a8a; margin-top:26px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="banner" src="banner.jpg" alt="Kulwinder Singh — Royal LePage Signature Realty">
+  <header>
+    <h1>Book Your Complimentary Rental Consultation</h1>
+    <p>Kulwinder Singh · Sales Representative · Royal LePage Signature Realty · <a href="tel:+16477199984">647-719-9984</a></p>
+  </header>
+
+  <p class="intro">Thinking about renting your property? Tell me a little about it below, and I'll get back to you to discuss its rental potential, the current market, and the right strategy to find a suitable tenant. No obligation, no pressure.</p>
+
+  <form id="inquiryForm" novalidate>
+    <h2>Landlord inquiry</h2>
+    <p class="sub">A few quick details about you and the property — it takes about a minute.</p>
+
+    <!-- Lead source, captured from the ?src= URL parameter (default: landlord-guide) -->
+    <input type="hidden" id="fSource" value="landlord-guide">
+
+    <label class="field" for="fName">Full name <span class="req">*</span>
+      <input type="text" id="fName" autocomplete="name" placeholder="Your full name">
+      <span class="err" id="errName">Please enter your full name.</span>
+    </label>
+
+    <label class="field" for="fPhone">Phone <span class="req">*</span>
+      <input type="tel" id="fPhone" autocomplete="tel" placeholder="Best number to reach you">
+      <span class="err" id="errPhone">Please enter your phone number.</span>
+    </label>
+
+    <label class="field" for="fEmail">Email <span class="req">*</span>
+      <input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com">
+      <span class="err" id="errEmail">Please enter a valid email address.</span>
+    </label>
+
+    <label class="field" for="fAddress">Property address <span class="opt">(optional)</span>
+      <input type="text" id="fAddress" autocomplete="street-address" placeholder="Street address of the rental property">
+    </label>
+
+    <label class="field" for="fCity">City <span class="opt">(optional)</span>
+      <input type="text" id="fCity" autocomplete="address-level2" placeholder="e.g. Brampton">
+    </label>
+
+    <fieldset>
+      <legend>Property type <span class="opt">(optional)</span></legend>
+      <div class="picker" id="typePicker">
+        <label><input type="radio" name="ptype" value="Detached"> Detached</label>
+        <label><input type="radio" name="ptype" value="Semi-detached"> Semi-detached</label>
+        <label><input type="radio" name="ptype" value="Townhouse"> Townhouse</label>
+        <label><input type="radio" name="ptype" value="Condo"> Condo</label>
+        <label><input type="radio" name="ptype" value="Basement unit"> Basement unit</label>
+        <label><input type="radio" name="ptype" value="Other"> Other</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Current status <span class="opt">(optional)</span></legend>
+      <div class="picker" id="statusPicker">
+        <label><input type="radio" name="pstatus" value="Vacant"> Vacant</label>
+        <label><input type="radio" name="pstatus" value="Tenanted"> Tenanted</label>
+        <label><input type="radio" name="pstatus" value="Becoming vacant"> Becoming vacant</label>
+      </div>
+    </fieldset>
+
+    <label class="field" for="fTimeline">Desired timeline <span class="opt">(optional)</span>
+      <input type="text" id="fTimeline" placeholder="e.g. Ready to list in January">
+    </label>
+
+    <label class="field" for="fMessage">Anything else I should know? <span class="opt">(optional)</span>
+      <textarea id="fMessage" placeholder="Optional — questions, concerns, or details about the property"></textarea>
+    </label>
+
+    <label class="consent" for="fConsent">
+      <input type="checkbox" id="fConsent">
+      <span>I agree to be contacted by Kulwinder Singh about my rental property and to receive occasional real estate updates. <span class="req" style="color:#b3261e;">*</span></span>
+    </label>
+    <span class="err" id="errConsent">Please tick the consent box to continue.</span>
+
+    <button type="submit" class="submit">Request my consultation</button>
+    <p class="privacy">Your details go to Kulwinder Singh, Royal LePage Signature Realty. No spam, and you can opt out any time.</p>
+
+    <div id="thanks">Thank you — your inquiry is on its way. I'll be in touch shortly to arrange your consultation.</div>
+    <div id="fallback">
+      <p>If your email app didn't open, copy your answers and paste them into an email to <a href="mailto:museme@muse.ai">museme@muse.ai</a> so I receive your inquiry.</p>
+      <button type="button" id="copyBtn">Copy my answers</button>
+      <div id="copyMsg">Copied — paste it into your email.</div>
+    </div>
+  </form>
+
+  <footer>Questions? Call or WhatsApp <a href="tel:+16477199984" style="color:#385860; font-weight:600; text-decoration:none;">647-719-9984</a></footer>
+</div>
+
+<script>
+  var form = document.getElementById('inquiryForm');
+  var lastDetails = '';
+
+  // Capture the lead source from the URL: ?src=landlord-guide (or any other source tag)
+  (function captureSource() {
+    var src = new URLSearchParams(window.location.search).get('src');
+    if (src) document.getElementById('fSource').value = src;
+  })();
+
+  function setErr(inputId, errId, bad) {
+    var input = document.getElementById(inputId);
+    var err = document.getElementById(errId);
+    if (input) input.classList.toggle('invalid', bad);
+    if (err) err.classList.toggle('show', bad);
+    return !bad;
+  }
+
+  function picked(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : 'Not specified';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var address = document.getElementById('fAddress').value.trim();
+    var city = document.getElementById('fCity').value.trim();
+    var timeline = document.getElementById('fTimeline').value.trim();
+    var message = document.getElementById('fMessage').value.trim();
+    var consent = document.getElementById('fConsent').checked;
+    var src = document.getElementById('fSource').value || 'landlord-guide';
+
+    var ok = true;
+    ok = setErr('fName', 'errName', name.length < 2) && ok;
+    ok = setErr('fPhone', 'errPhone', phone.length < 7) && ok;
+    ok = setErr('fEmail', 'errEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    ok = setErr(null, 'errConsent', !consent) && ok;
+    if (!ok) return;
+
+    var lines = [
+      'Landlord Inquiry — Complimentary Rental Consultation',
+      '',
+      'Name: ' + name,
+      'Phone: ' + phone,
+      'Email: ' + email,
+      'Property address: ' + (address || 'Not provided'),
+      'City: ' + (city || 'Not provided'),
+      'Property type: ' + picked('ptype'),
+      'Current status: ' + picked('pstatus'),
+      'Desired timeline: ' + (timeline || 'Not provided'),
+      'Message: ' + (message || 'None'),
+      'Source: ' + src,
+      'Consent to be contacted and to receive occasional real estate updates: Yes'
+    ];
+    lastDetails = lines.join('\n');
+
+    // 1) Show the thank-you and the copy fallback
+    document.getElementById('thanks').style.display = 'block';
+    document.getElementById('fallback').style.display = 'block';
+    // 2) Open the visitor's email app with the inquiry details
+    var mailto = 'mailto:museme@muse.ai'
+      + '?subject=' + encodeURIComponent('Landlord Inquiry — ' + name + ' (Source: ' + src + ')')
+      + '&body=' + encodeURIComponent(lastDetails);
+    window.location.href = mailto;
+    // 3) Bring the thank-you into view
+    document.getElementById('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    function done() { document.getElementById('copyMsg').style.display = 'block'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastDetails).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = lastDetails;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+</script>
+</body>
+</html>
