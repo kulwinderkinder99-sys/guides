@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buyer Wish List — Kulwinder Singh</title>
+<meta name="description" content="Tell Kulwinder Singh, REALTOR®, Royal LePage Signature Realty, what your next home needs — areas, type, budget, must-haves and timeline — and get listings matched to it.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#FBF8F3; font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#414141; min-height:100vh; padding:20px 16px 40px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .banner { width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 6px 20px rgba(65,65,65,.15); }
+  header { text-align:center; margin-top:18px; }
+  header h1 { font-size:24px; font-weight:700; }
+  header p { font-size:13.5px; color:#6b6b6b; margin-top:5px; line-height:1.5; }
+  header p a { color:#385860; text-decoration:none; font-weight:600; }
+  .intro { text-align:center; font-size:15px; color:#555; margin:16px auto 4px; max-width:520px; line-height:1.55; }
+  form { background:#fff; border:1px solid #e6e0d4; border-radius:14px; padding:22px 20px; margin-top:22px; box-shadow:0 4px 14px rgba(65,65,65,.06); }
+  form h2 { font-size:17px; font-weight:700; color:#385860; }
+  form .sub { font-size:13.5px; color:#6b6b6b; margin-top:4px; line-height:1.5; }
+  label.field { display:block; margin-top:15px; font-size:13.5px; font-weight:600; }
+  label.field .req { color:#b3261e; }
+  label.field .opt { color:#8a8a8a; font-weight:400; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea { width:100%; margin-top:6px; padding:11px 12px; border:1.5px solid #cfc9bb; border-radius:9px; font-size:15px; font-family:inherit; color:#414141; background:#FBF8F3; }
+  textarea { min-height:84px; resize:vertical; line-height:1.5; }
+  input:focus, textarea:focus { outline:none; border-color:#385860; }
+  input.invalid, textarea.invalid { border-color:#b3261e; }
+  .err { display:none; font-size:12.5px; color:#b3261e; margin-top:5px; font-weight:400; }
+  .err.show { display:block; }
+  fieldset { border:none; margin-top:17px; }
+  legend { font-size:13.5px; font-weight:600; margin-bottom:8px; }
+  legend .opt { color:#8a8a8a; font-weight:400; }
+  .picker { display:flex; gap:8px; flex-wrap:wrap; }
+  .picker label { flex:1 1 100px; text-align:center; padding:11px 8px; border:1.5px solid #cfc9bb; border-radius:999px; font-size:14.5px; font-weight:600; cursor:pointer; background:#FBF8F3; }
+  .picker input { position:absolute; opacity:0; pointer-events:none; }
+  .picker label:has(input:checked) { background:#385860; color:#FBF8F3; border-color:#385860; }
+  .consent { display:flex; gap:10px; margin-top:18px; font-size:13.5px; line-height:1.5; font-weight:400; cursor:pointer; }
+  .consent input { width:18px; height:18px; margin-top:1px; flex:none; accent-color:#385860; }
+  .submit { width:100%; margin-top:20px; padding:13px 16px; border:none; border-radius:999px; background:#385860; color:#FBF8F3; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .submit:active { transform:scale(.98); }
+  .privacy { font-size:12.5px; color:#8a8a8a; margin-top:12px; text-align:center; line-height:1.5; }
+  #thanks { display:none; margin-top:18px; background:#eef4f2; border:1px solid #385860; color:#385860; border-radius:11px; padding:14px 16px; font-size:14.5px; line-height:1.55; text-align:center; font-weight:600; }
+  #fallback { display:none; margin-top:14px; text-align:center; }
+  #fallback p { font-size:13px; color:#6b6b6b; line-height:1.55; }
+  #fallback p a { color:#385860; font-weight:600; }
+  #copyBtn { margin-top:10px; padding:11px 20px; border-radius:999px; border:1.5px solid #385860; background:#fff; color:#385860; font-size:14.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+  #copyMsg { display:none; font-size:13px; color:#385860; font-weight:600; margin-top:8px; }
+  footer { text-align:center; font-size:12.5px; color:#8a8a8a; margin-top:26px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="banner" src="banner.jpg" alt="Kulwinder Singh — Royal LePage Signature Realty">
+  <header>
+    <h1>Your Buyer Wish List</h1>
+    <p>Kulwinder Singh · REALTOR® · Royal LePage Signature Realty · <a href="tel:+16477199984">647-719-9984</a></p>
+  </header>
+
+  <p class="intro">Tell me what your next home needs — once, in about two minutes. Every listing I send you is measured against this list, so you only see homes that actually fit. No obligation, no pressure.</p>
+
+  <form id="wishlistForm" novalidate>
+    <h2>Buyer wish list</h2>
+    <p class="sub">Your needs and wants, in your words. Only the starred fields are required.</p>
+
+    <!-- Lead source, captured from the ?src= URL parameter (default: buyer-guide) -->
+    <input type="hidden" id="fSource" value="buyer-guide">
+
+    <label class="field" for="fName">Full name <span class="req">*</span>
+      <input type="text" id="fName" autocomplete="name" placeholder="Your full name">
+      <span class="err" id="errName">Please enter your full name.</span>
+    </label>
+
+    <label class="field" for="fPhone">Phone <span class="req">*</span>
+      <input type="tel" id="fPhone" autocomplete="tel" placeholder="Best number to reach you">
+      <span class="err" id="errPhone">Please enter your phone number.</span>
+    </label>
+
+    <label class="field" for="fEmail">Email <span class="req">*</span>
+      <input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com">
+      <span class="err" id="errEmail">Please enter a valid email address.</span>
+    </label>
+
+    <label class="field" for="fAreas">Areas or neighbourhoods <span class="opt">(optional)</span>
+      <input type="text" id="fAreas" placeholder="e.g. Mount Pleasant, Credit Valley, north Mississauga">
+    </label>
+
+    <fieldset>
+      <legend>Property type <span class="opt">(optional)</span></legend>
+      <div class="picker" id="typePicker">
+        <label><input type="radio" name="ptype" value="Detached"> Detached</label>
+        <label><input type="radio" name="ptype" value="Semi-detached"> Semi-detached</label>
+        <label><input type="radio" name="ptype" value="Townhouse"> Townhouse</label>
+        <label><input type="radio" name="ptype" value="Condo"> Condo</label>
+        <label><input type="radio" name="ptype" value="Other"> Other</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Bedrooms <span class="opt">(optional)</span></legend>
+      <div class="picker" id="bedsPicker">
+        <label><input type="radio" name="beds" value="1"> 1</label>
+        <label><input type="radio" name="beds" value="2"> 2</label>
+        <label><input type="radio" name="beds" value="3"> 3</label>
+        <label><input type="radio" name="beds" value="4"> 4</label>
+        <label><input type="radio" name="beds" value="5+"> 5+</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Bathrooms <span class="opt">(optional)</span></legend>
+      <div class="picker" id="bathsPicker">
+        <label><input type="radio" name="baths" value="1"> 1</label>
+        <label><input type="radio" name="baths" value="2"> 2</label>
+        <label><input type="radio" name="baths" value="3"> 3</label>
+        <label><input type="radio" name="baths" value="4+"> 4+</label>
+      </div>
+    </fieldset>
+
+    <label class="field" for="fBudget">Budget <span class="opt">(optional)</span>
+      <input type="text" id="fBudget" placeholder="e.g. Up to $850,000">
+    </label>
+
+    <label class="field" for="fParking">Parking needed <span class="opt">(optional)</span>
+      <input type="text" id="fParking" placeholder="e.g. 2 cars, garage preferred">
+    </label>
+
+    <label class="field" for="fMust">Must-haves <span class="opt">(optional)</span>
+      <textarea id="fMust" placeholder="Deal-breakers — the things a home must have for you to consider it"></textarea>
+    </label>
+
+    <label class="field" for="fNice">Nice-to-haves <span class="opt">(optional)</span>
+      <textarea id="fNice" placeholder="Would love, but flexible — finished basement, ensuite, big yard…"></textarea>
+    </label>
+
+    <label class="field" for="fTimeline">Your timeline <span class="opt">(optional)</span>
+      <input type="text" id="fTimeline" placeholder="e.g. Hoping to move by spring 2027">
+    </label>
+
+    <label class="consent" for="fConsent">
+      <input type="checkbox" id="fConsent">
+      <span>I agree to be contacted by Kulwinder Singh about homes matching this wish list and to receive occasional real estate updates. <span class="req" style="color:#b3261e;">*</span></span>
+    </label>
+    <span class="err" id="errConsent">Please tick the consent box to continue.</span>
+
+    <button type="submit" class="submit">Send my wish list</button>
+    <p class="privacy">Your answers come to me directly and I review every wish list personally. You're added to my client records only with your consent, your information is never sold, and records are kept as Ontario real estate law and brokerage policy require. No spam, and you can opt out any time.</p>
+
+    <div id="thanks">Thank you — your wish list is on its way. I'll review it personally and be in touch with homes that fit.</div>
+    <div id="fallback">
+      <p>If your email app didn't open, copy your answers and paste them into an email to <a href="mailto:museme@muse.ai">museme@muse.ai</a> so I receive your wish list.</p>
+      <button type="button" id="copyBtn">Copy my answers</button>
+      <div id="copyMsg">Copied — paste it into your email.</div>
+    </div>
+  </form>
+
+  <footer>Questions? Call or WhatsApp <a href="tel:+16477199984" style="color:#385860; font-weight:600; text-decoration:none;">647-719-9984</a></footer>
+</div>
+
+<script>
+  var form = document.getElementById('wishlistForm');
+  var lastDetails = '';
+
+  // Capture the lead source from the URL: ?src=buyer-guide (or any other source tag)
+  (function captureSource() {
+    var src = new URLSearchParams(window.location.search).get('src');
+    if (src) document.getElementById('fSource').value = src;
+  })();
+
+  function setErr(inputId, errId, bad) {
+    var input = document.getElementById(inputId);
+    var err = document.getElementById(errId);
+    if (input) input.classList.toggle('invalid', bad);
+    if (err) err.classList.toggle('show', bad);
+    return !bad;
+  }
+
+  function picked(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : 'Not specified';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var areas = document.getElementById('fAreas').value.trim();
+    var budget = document.getElementById('fBudget').value.trim();
+    var parking = document.getElementById('fParking').value.trim();
+    var must = document.getElementById('fMust').value.trim();
+    var nice = document.getElementById('fNice').value.trim();
+    var timeline = document.getElementById('fTimeline').value.trim();
+    var consent = document.getElementById('fConsent').checked;
+    var src = document.getElementById('fSource').value || 'buyer-guide';
+
+    var ok = true;
+    ok = setErr('fName', 'errName', name.length < 2) && ok;
+    ok = setErr('fPhone', 'errPhone', phone.length < 7) && ok;
+    ok = setErr('fEmail', 'errEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    ok = setErr(null, 'errConsent', !consent) && ok;
+    if (!ok) return;
+
+    var lines = [
+      'Buyer Wish List',
+      '',
+      'Name: ' + name,
+      'Phone: ' + phone,
+      'Email: ' + email,
+      'Areas / neighbourhoods: ' + (areas || 'Not provided'),
+      'Property type: ' + picked('ptype'),
+      'Bedrooms: ' + picked('beds'),
+      'Bathrooms: ' + picked('baths'),
+      'Budget: ' + (budget || 'Not provided'),
+      'Parking: ' + (parking || 'Not provided'),
+      'Must-haves: ' + (must || 'None stated'),
+      'Nice-to-haves: ' + (nice || 'None stated'),
+      'Timeline: ' + (timeline || 'Not provided'),
+      'Source: ' + src,
+      'Consent to be contacted and to receive occasional real estate updates: Yes'
+    ];
+    lastDetails = lines.join('\n');
+
+    // 1) Show the thank-you and the copy fallback
+    document.getElementById('thanks').style.display = 'block';
+    document.getElementById('fallback').style.display = 'block';
+    // 2) Open the visitor's email app with the wish list details
+    var mailto = 'mailto:museme@muse.ai'
+      + '?subject=' + encodeURIComponent('Buyer Wish List — ' + name)
+      + '&body=' + encodeURIComponent(lastDetails);
+    window.location.href = mailto;
+    // 3) Bring the thank-you into view
+    document.getElementById('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    function done() { document.getElementById('copyMsg').style.display = 'block'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastDetails).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = lastDetails;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+</script>
+</body>
+</html>
