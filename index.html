@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Home Guides — Kulwinder Singh</title>
-<meta name="description" content="Free Buyer's Guide and Renter's Guide from Kulwinder Singh, Sales Representative, Royal LePage Signature Realty — Brampton & GTA real estate.">
+<meta name="description" content="Free Buyer's Guide, Renter's Guide and Landlord's Guide from Kulwinder Singh, Sales Representative, Royal LePage Signature Realty — Brampton & GTA real estate.">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:#FBF8F3; font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#414141; min-height:100vh; padding:20px 16px 40px; }
@@ -64,7 +64,7 @@
     <p>Kulwinder Singh · Sales Representative · Royal LePage Signature Realty · <a href="tel:+16477199984">647-719-9984</a></p>
   </header>
 
-  <p class="intro">Two plain-language guides, free to download. Fill in the short form below and your guide unlocks right away.</p>
+  <p class="intro">Three plain-language guides, free to download. Fill in the short form below and your guide unlocks right away.</p>
 
   <div class="cards">
     <div class="card">
@@ -86,6 +86,16 @@
         <span>Download the Renter's Guide</span>
       </a>
       <div class="lock-note" id="noteRenter">Unlocks after the form below</div>
+    </div>
+    <div class="card">
+      <h2>Landlord's Guide</h2>
+      <div class="pages">14 PAGES · PDF</div>
+      <p class="desc">Being a landlord in Ontario, explained clearly — screening tenants properly, the paperwork and deposits, your responsibilities, rent increases, and what to do when things go wrong.</p>
+      <a class="dl locked" id="dlLandlord" href="landlord-guide.pdf" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.6l3.6-3.6L17 11.4l-5 5-5-5 1.4-1.4L11 13.6V3h1zM5 19h14v2H5z" transform="rotate(180 12 12)"/></svg>
+        <span>Download the Landlord's Guide</span>
+      </a>
+      <div class="lock-note" id="noteLandlord">Unlocks after the form below</div>
     </div>
   </div>
 
@@ -112,7 +122,9 @@
       <div class="picker" id="picker">
         <label><input type="radio" name="guide" value="buyer"> Buyer's Guide</label>
         <label><input type="radio" name="guide" value="renter"> Renter's Guide</label>
-        <label><input type="radio" name="guide" value="both" checked> Both</label>
+        <label><input type="radio" name="guide" value="landlord"> Landlord's Guide</label>
+        <label><input type="radio" name="guide" value="both"> Both (Buyer's + Renter's)</label>
+        <label><input type="radio" name="guide" value="all" checked> All three</label>
       </div>
     </fieldset>
 
@@ -140,17 +152,17 @@
   var form = document.getElementById('leadForm');
   var lastDetails = '';
 
-  // Preselect the guide picker from the URL: ?guide=buyer or ?guide=renter
+  // Preselect the guide picker from the URL: ?guide=buyer, ?guide=renter, ?guide=landlord, ?guide=both or ?guide=all
   (function preselect() {
     var g = new URLSearchParams(window.location.search).get('guide');
-    if (g === 'buyer' || g === 'renter' || g === 'both') {
+    if (g === 'buyer' || g === 'renter' || g === 'landlord' || g === 'both' || g === 'all') {
       var radio = document.querySelector('input[name="guide"][value="' + g + '"]');
       if (radio) radio.checked = true;
     }
   })();
 
   // Keep locked download buttons from doing anything until unlocked
-  ['dlBuyer', 'dlRenter'].forEach(function (id) {
+  ['dlBuyer', 'dlRenter', 'dlLandlord'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', function (e) {
       if (this.classList.contains('locked')) {
         e.preventDefault();
@@ -160,9 +172,9 @@
   });
 
   function unlock(which) {
-    var map = { buyer: ['dlBuyer', 'noteBuyer'], renter: ['dlRenter', 'noteRenter'] };
+    var map = { buyer: ['dlBuyer', 'noteBuyer'], renter: ['dlRenter', 'noteRenter'], landlord: ['dlLandlord', 'noteLandlord'] };
     Object.keys(map).forEach(function (key) {
-      if (which === 'both' || which === key) {
+      if (which === 'all' || which === key || (which === 'both' && (key === 'buyer' || key === 'renter'))) {
         var btn = document.getElementById(map[key][0]);
         btn.classList.remove('locked');
         btn.classList.add('unlocked');
@@ -194,7 +206,7 @@
     ok = setErr(null, 'errConsent', !consent) && ok;
     if (!ok) return;
 
-    var guideLabel = guide === 'buyer' ? "Buyer's Guide" : guide === 'renter' ? "Renter's Guide" : "Both guides (Buyer's + Renter's)";
+    var guideLabel = guide === 'buyer' ? "Buyer's Guide" : guide === 'renter' ? "Renter's Guide" : guide === 'landlord' ? "Landlord's Guide" : guide === 'both' ? "Both guides (Buyer's + Renter's)" : "All three guides (Buyer's + Renter's + Landlord's)";
     var lines = [
       'Guide Download Request',
       '',
