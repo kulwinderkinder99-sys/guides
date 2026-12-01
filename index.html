@@ -64,7 +64,7 @@
     <p>Kulwinder Singh · Sales Representative · Royal LePage Signature Realty · <a href="tel:+16477199984">647-719-9984</a></p>
   </header>
 
-  <p class="intro">Three plain-language guides, free to download. Fill in the short form below and your guide unlocks right away.</p>
+  <p class="intro">Four plain-language guides, free to download. Fill in the short form below and your guide unlocks right away.</p>
 
   <div class="cards">
     <div class="card">
@@ -133,8 +133,9 @@
         <label><input type="radio" name="guide" value="buyer"> Buyer's Guide</label>
         <label><input type="radio" name="guide" value="renter"> Renter's Guide</label>
         <label><input type="radio" name="guide" value="landlord"> Landlord's Guide</label>
+       <label><input type="radio" name="guide" value="seller"> Seller's Guide</label>
         <label><input type="radio" name="guide" value="both"> Both (Buyer's + Renter's)</label>
-        <label><input type="radio" name="guide" value="all" checked> All three</label>
+        <label><input type="radio" name="guide" value="all" checked> All four</label>
       </div>
     </fieldset>
 
@@ -162,17 +163,17 @@
   var form = document.getElementById('leadForm');
   var lastDetails = '';
 
-  // Preselect the guide picker from the URL: ?guide=buyer, ?guide=renter, ?guide=landlord, ?guide=both or ?guide=all
+  // Preselect the guide picker from the URL: ?guide=buyer, ?guide=renter, ?guide=landlord, ?guide=seller, ?guide=both or ?guide=all
   (function preselect() {
     var g = new URLSearchParams(window.location.search).get('guide');
-    if (g === 'buyer' || g === 'renter' || g === 'landlord' || g === 'both' || g === 'all') {
+    if (g === 'buyer' || g === 'renter' || g === 'landlord' || g === 'seller' || g === 'both' || g === 'all') {
       var radio = document.querySelector('input[name="guide"][value="' + g + '"]');
       if (radio) radio.checked = true;
     }
   })();
 
   // Keep locked download buttons from doing anything until unlocked
-  ['dlBuyer', 'dlRenter', 'dlLandlord'].forEach(function (id) {
+  ['dlBuyer', 'dlRenter', 'dlLandlord', 'dlSeller'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', function (e) {
       if (this.classList.contains('locked')) {
         e.preventDefault();
@@ -182,7 +183,7 @@
   });
 
   function unlock(which) {
-    var map = { buyer: ['dlBuyer', 'noteBuyer'], renter: ['dlRenter', 'noteRenter'], landlord: ['dlLandlord', 'noteLandlord'] };
+    var map = { buyer: ['dlBuyer', 'noteBuyer'], renter: ['dlRenter', 'noteRenter'], landlord: ['dlLandlord', 'noteLandlord'], seller: ['dlSeller', 'noteSeller'] };
     Object.keys(map).forEach(function (key) {
       if (which === 'all' || which === key || (which === 'both' && (key === 'buyer' || key === 'renter'))) {
         var btn = document.getElementById(map[key][0]);
@@ -216,7 +217,7 @@
     ok = setErr(null, 'errConsent', !consent) && ok;
     if (!ok) return;
 
-    var guideLabel = guide === 'buyer' ? "Buyer's Guide" : guide === 'renter' ? "Renter's Guide" : guide === 'landlord' ? "Landlord's Guide" : guide === 'both' ? "Both guides (Buyer's + Renter's)" : "All three guides (Buyer's + Renter's + Landlord's)";
+    var guideLabel = guide === 'buyer' ? "Buyer's Guide" : guide === 'renter' ? "Renter's Guide" : guide === 'landlord' ? "Landlord's Guide" : guide === 'seller' ? "Seller's Guide" : guide === 'both' ? "Both guides (Buyer's + Renter's)" : "All four guides (Buyer's + Renter's + Landlord's + Seller's)";
     var lines = [
       'Guide Download Request',
       '',
