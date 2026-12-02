@@ -18,11 +18,20 @@
   .rating .stars { font-size:22px; color:#385860; letter-spacing:3px; }
   .rating p { font-size:15px; color:#555; margin-top:5px; line-height:1.55; }
   .rating p strong { color:#385860; }
+  .gbtn { display:inline-flex; align-items:center; gap:8px; margin-top:12px; padding:10px 20px; border:1px solid #dadce0; border-radius:999px; background:#fff; color:#3c4043; font-size:14.5px; font-weight:600; text-decoration:none; box-shadow:0 2px 8px rgba(65,65,65,.08); }
+  .gbtn:active { transform:scale(.98); }
+  .glogo { font-weight:700; font-size:16px; }
+  .glogo .b { color:#4285F4; } .glogo .r { color:#EA4335; } .glogo .y { color:#FBBC05; } .glogo .g { color:#34A853; }
+  .rhead { display:flex; align-items:center; gap:11px; }
+  .avatar { width:40px; height:40px; border-radius:50%; color:#fff; font-size:17px; font-weight:600; display:flex; align-items:center; justify-content:center; flex:none; }
+  .rhead .who { display:flex; flex-direction:column; }
+  .rhead .name { font-size:14.5px; font-weight:700; color:#414141; }
+  .rhead .src { font-size:12px; color:#80868b; margin-top:1px; }
+  .review .stars { margin-top:10px; }
   .reviews { margin-top:20px; display:flex; flex-direction:column; gap:14px; }
   .review { background:#fff; border:1px solid #e6e0d4; border-radius:14px; padding:20px 18px; box-shadow:0 4px 14px rgba(65,65,65,.06); }
   .review .stars { font-size:16px; color:#385860; letter-spacing:2px; }
   .review blockquote { font-size:14.5px; color:#414141; line-height:1.6; margin-top:9px; }
-  .review .name { font-size:14px; font-weight:700; color:#385860; margin-top:12px; }
   .cta { margin-top:24px; text-align:center; }
   .cta p { font-size:15px; color:#555; line-height:1.55; margin-bottom:14px; }
   .cta a { display:inline-flex; align-items:center; justify-content:center; padding:13px 26px; border-radius:999px; background:#385860; color:#FBF8F3; font-size:16px; font-weight:700; text-decoration:none; }
@@ -41,49 +50,71 @@
   <div class="rating">
     <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
     <p>Rated <strong>5.0 stars on Google</strong> — 13 reviews, all 5-star.</p>
+    <a class="gbtn" href="https://www.google.com/maps/place//@43.6055686,-79.6527096,17z/data=!3m1!4b1!4m3!3m2!1s0x882b41ceb45217e3:0xec1c75147d1547df!12e1" target="_blank" rel="noopener"><span class="glogo"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="g">g</span><span class="b">l</span><span class="r">e</span></span> Read all reviews on Google</a>
   </div>
 
   <div class="reviews">
     <div class="review">
+      <div class="rhead">
+        <div class="avatar" style="background:#6A1B9A">A</div>
+        <div class="who"><span class="name">Amrit Singh</span><span class="src">Posted on Google · December 2026</span></div>
+      </div>
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote>We had a wonderful experience working with Kulwinder while searching for a townhouse for rent. Kulwinder was very helpful, professional, patient, and supportive throughout the entire process. He understood our requirements, provided great guidance, and made the whole rental process smooth and stress-free.<br><br>We truly appreciate Kulwinder's dedication, quick communication, and hard work in helping us find the right home for our family.<br><br>Highly recommended to anyone looking for a reliable and trustworthy realtor!<br><br>Thank you, Kulwinder, for all your help!</blockquote>
-      <div class="name">Amrit Singh</div>
     </div>
 
     <div class="review">
+      <div class="rhead">
+        <div class="avatar" style="background:#1E88E5">K</div>
+        <div class="who"><span class="name">Krysta Watson</span><span class="src">Posted on Google</span></div>
+      </div>
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote>I had an amazing experience working with Kulwinder singh. He was very professional, knowledgeable, and supportive throughout the entire process. He took the time to answer all my questions, kept me informed every step of the way, and made everything feel much less stressful. Thanks to his hard work and dedication, I was able to secure my home. I truly appreciate his patience, honesty, and commitment to helping me find the right place. I would highly recommend him to anyone looking for a trustworthy and reliable real estate agent.</blockquote>
-      <div class="name">Krysta Watson</div>
     </div>
 
     <div class="review">
+      <div class="rhead">
+        <div class="avatar" style="background:#D81B60">M</div>
+        <div class="who"><span class="name">manya kaur</span><span class="src">Posted on Google</span></div>
+      </div>
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote>I had agreat experience with Kulwinder Singh . He was professional, responsive, and made the entire process smooth and stress-free.</blockquote>
-      <div class="name">manya kaur</div>
     </div>
 
     <div class="review">
+      <div class="rhead">
+        <div class="avatar" style="background:#00897B">S</div>
+        <div class="who"><span class="name">Shauna</span><span class="src">Posted on Google</span></div>
+      </div>
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote>Working with Kulwinder was an amazing experience. I needed a place on short notice, and despite the time pressure, he went above and beyond to make sure I was able to move in by June 1st. The entire process was smooth and stress-free thanks to his hard work, professionalism, and kindness. 10/10 experience—I would highly recommend working with him to anyone. Thank you, Kulwinder! (Also very good for first time buyers he is very patient)</blockquote>
-      <div class="name">Shauna</div>
     </div>
 
     <div class="review">
+      <div class="rhead">
+        <div class="avatar" style="background:#5E35B1">L</div>
+        <div class="who"><span class="name">Lali Bhullar</span><span class="src">Posted on Google</span></div>
+      </div>
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote>I had a great experience with kulwinder . He helped us to find the place what we were looking . Didn't faced any problem while dealing with him . He was very professional and punctual .</blockquote>
-      <div class="name">Lali Bhullar</div>
     </div>
 
     <div class="review">
+      <div class="rhead">
+        <div class="avatar" style="background:#3949AB">K</div>
+        <div class="who"><span class="name">Kumar Bhojwani</span><span class="src">Posted on Google</span></div>
+      </div>
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote>It was pleasure working with Kulwinder. He is very calm, good listener, understood all my family's requirements and helped us accordingly. I will highly recommend going to him if you are looking for anything in real estate.</blockquote>
-      <div class="name">Kumar Bhojwani</div>
     </div>
 
     <div class="review">
+      <div class="rhead">
+        <div class="avatar" style="background:#8E24AA">S</div>
+        <div class="who"><span class="name">Shailvi Mehta</span><span class="src">Posted on Google</span></div>
+      </div>
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote>Kulwinder is a great guy to work with. He had been really helpful and on top of things to keep the flow going. We really appreciate his help in finding and finalizing a rental property.</blockquote>
-      <div class="name">Shailvi Mehta</div>
     </div>
   </div>
 
